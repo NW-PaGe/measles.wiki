@@ -48,4 +48,5 @@ filter_N450:
     sequences_per_group_continental: 20
     sequences_per_group_global: 20
     min_date: 1950
+    min_length: 400
 ```
