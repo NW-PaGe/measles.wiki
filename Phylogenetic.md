@@ -1,4 +1,5 @@
-Phylogenetic workflow details here.
+This directory tree shows the locations of `config.yaml` files under `phylogenetic`. These files are associated with alternative workflows to run `nextstrain build . --configfile`, where `--configfile` is used to designate each alternative.
+
 ```
 .
 .
