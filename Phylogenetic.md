@@ -53,6 +53,6 @@ filter_N450:
 
 Key parameters that might need to be adjusted per locale include:
 
-`division: "Washington` -adjust to your state. Be mindful of capitalization.
+`division: "Washington"` -adjust to your state. Be mindful of capitalization.
 
 `sequences_per_group` -adjust these figures to include more or less sequences per group.
