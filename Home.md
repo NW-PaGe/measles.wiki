@@ -6,6 +6,7 @@ Mainly, this build contains two primary workflows for the analysis of measles vi
 - phylogenetic/ [link to phylogenetic workflow] Subsample data and make phylogenetic trees for use in nextstrain.
 
 This build follows the following directory structure:
+```
 .
 ├── CHANGELOG.md
 ├── README.md
@@ -14,7 +15,7 @@ This build follows the following directory structure:
 ├── nextstrain-pathogen.yaml
 ├── phylogenetic
 └── shared
-
+```
 - `ingest/`: Workflow for pulling data from NCBI and reformatting metadata.
 - `nextclade/`: contains what
 - `nextstrain-pathogen.yaml`: contains What
