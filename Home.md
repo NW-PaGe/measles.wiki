@@ -15,8 +15,8 @@ This build follows the following directory structure:
 ├── phylogenetic
 └── shared
 ```
-- `ingest/`: Workflow for pulling data from NCBI and reformatting metadata.
-- `nextclade/`: contains what
-- `nextstrain-pathogen.yaml`: contains What
-- `phylogenetic/`: Workflow for performing phylogenetic Analysis. See [phylogenetic].
+- `ingest/`: Workflow for pulling data from NCBI and reformatting metadata. See [ingest}().
+- `nextclade/`: Workflow for producing the nextclade dataset.
+- `nextstrain-pathogen.yaml`: Enables `nextstrain run` capability, and `nextstrain build` from any directory location.
+- `phylogenetic/`: Workflow for performing phylogenetic Analysis. See [phylogenetic](https://github.com/DOH-DAH0303/measles/wiki/Phylogenetic).
 - `shared`: Python scripts and functions shared across workflows.
