@@ -27,28 +27,58 @@ The `build-configs/ci/config.yaml` can be specified to run the phylogenetic work
 The main feature of this particular build is the state-focused subsampling scheme, which is geared towards local outbreak investigation. Running `nextstrain build . --configfile build-configs/state_focused/config.yaml`, runs the workflow with a set of sequences that are selected according to the custom rules in `build-configs/state_focused/state_focused_sampling.smk`. This snakemake file is specified in the first few lines of the `config.yaml`:
 ```
 custom_rules:
-  - build-configs/state_focused/state_focused_sampling.smk
-tiers:
-    division: "Washington"
-    continental: "North America"
-filter:
-    group_by_state: "division year"
-    group_by_continental: "country year"
-    group_by_global: "year"
-    sequences_per_group_state: 20
-    sequences_per_group_continental: 20
-    sequences_per_group_global: 20
-    min_date: 1950
-    min_length: 5000
-filter_N450:
-    group_by_state: "division year"
-    group_by_continental: "country year"
-    group_by_global: "year"
-    sequences_per_group_state: 20
-    sequences_per_group_continental: 20
-    sequences_per_group_global: 20
-    min_date: 1950
-    min_length: 400
+    - build-configs/state_focused/copy_from_ingest.smk
+custom_subsample:
+    genome:
+        samples:
+            state:
+                query: division == "Washington"
+                max_sequences: 2000
+                min_length: 5000
+                min_date: "1950"
+                exclude:
+                    - defaults/dropped_strains.txt
+            continental:
+                query: division != "Washington" & region == "North America"
+                max_sequences: 2000
+                min_length: 5000
+                min_date: "1950"
+                exclude:
+                    - defaults/dropped_strains.txt
+            global:
+                query: region != "North America"
+                max_sequences: 2000
+                min_length: 5000
+                min_date: "1950"
+                include:
+                    - defaults/include_strains_genome.txt
+                exclude:
+                    - defaults/dropped_strains.txt
+    N450:
+        samples:
+            state:
+                query: division == "Washington"
+                max_sequences: 2000
+                min_date: "1950"
+                min_length: 400
+                exclude:
+                    - defaults/dropped_strains.txt                
+            continental:
+                query: division != "Washington" & region == "North America"
+                max_sequences: 2000
+                min_date: "1950"
+                min_length: 400
+                exclude:
+                    - defaults/dropped_strains.txt
+            global:
+                query: region != "North America"
+                max_sequences: 2000
+                min_date: "1950"
+                min_length: 400
+                exclude:
+                    - defaults/dropped_strains.txt
+                include:
+                    - defaults/include_strains_N450.txt
 ```
 
 Key parameters that might need to be adjusted per locale include:
