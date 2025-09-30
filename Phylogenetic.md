@@ -24,7 +24,7 @@ There are three build configurations under `build-configs`. The config under `ne
 
 The `build-configs/ci/config.yaml` can be specified to run the phylogenetic workflow using just the smaller example dataset in `example_data/`. This is a great for testing your local computer's nextstrain setup. Run it using `nextstrain build . --configfile build-configs/ci/config.yaml`.
 
-The main feature of this particular build is the state-focused subsampling scheme, which is geared towards local outbreak investigation. Running `nextstrain build . --configfile build-configs/state_focused/config.yaml`, runs the workflow with a set of sequences that are selected according to the custom rules in `build-configs/state_focused/state_focused_sampling.smk`. This snakemake file is specified in the first few lines of the `config.yaml`:
+The main feature of this particular build is the state-focused subsampling scheme, which is geared towards local outbreak investigation. Running `nextstrain build . --configfile build-configs/state_focused/config.yaml`, runs the workflow with a set of sequences that are selected according to the custom configuration in `build-configs/state_focused/config.yaml`. These are easily adaptable to other jurisdictions of interest depending on the aims of the user; however, note that the highest level yaml item **must** be called `custom_subsample`.
 ```
 custom_rules:
     - build-configs/state_focused/copy_from_ingest.smk
